@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Oussama Bekkali — Full-Stack & Mobile Developer</title>
+<meta name="description" content="Oussama Bekkali is a full-stack developer in training at Solicode, building web and mobile experiences with PHP, Laravel, JavaScript and MySQL." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#050b16; --bg2:#081426; --surface:#0c1a30; --surface2:#10233f;
+  --ink:#eef6ff; --ink2:#b9cadd; --muted:#8299b3;
+  --line:rgba(178,226,255,.13); --line-strong:rgba(178,226,255,.28);
+  --accent:#46e0ff; --accent-deep:#0e7ea6; --accent-glow:rgba(70,224,255,.18);
+  --cream:#eef4f8; --cream-ink:#0a1626; --status:#4ade80;
+  --sans:"Inter Tight",system-ui,sans-serif; --display:"Syne",sans-serif;
+  --serif:"Instrument Serif",Georgia,serif; --mono:"JetBrains Mono",monospace;
+  --pad-x:clamp(20px,4.5vw,56px); --max:1320px; --nav-h:68px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6;letter-spacing:-.01em;overflow-x:hidden}
+::selection{background:var(--accent);color:#03222e}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad-x)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.eyebrow b{color:var(--accent);font-weight:500}
+h2.display{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1.02;font-size:clamp(34px,4.6vw,60px)}
+.serif-it{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--accent);font-weight:400}
+section{padding-block:clamp(84px,10vw,140px)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* progress + cursor */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:200}
+#cursor-dot,#cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:300;border-radius:50%;transform:translate(-50%,-50%)}
+#cursor-dot{width:7px;height:7px;background:var(--accent)}
+#cursor-ring{width:34px;height:34px;border:1.5px solid rgba(70,224,255,.55);transition:width .25s,height .25s,border-color .25s}
+#cursor-ring.big{width:56px;height:56px;border-color:var(--accent)}
+@media (hover:none){#cursor-dot,#cursor-ring{display:none}}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:100;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(5,11,22,.72);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:var(--nav-h)}
+.wordmark{font-weight:700;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.wordmark i{color:var(--accent);font-style:normal}
+.avail{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--status);box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.nav-links{margin-left:auto;display:flex;gap:30px;align-items:center}
+.nav-links a{font-size:15px;font-weight:500;color:var(--ink2);position:relative;padding:6px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent);transition:width .35s var(--ease)}
+.nav-links a:hover,.nav-links a.active{color:var(--ink)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:13px 26px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s;font-family:var(--sans)}
+.btn:hover{transform:translateY(-2px)}
+.btn--accent{background:var(--accent);color:#03222e}
+.btn--accent:hover{background:#7ceaff}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn--ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn--cream{background:var(--cream);color:var(--cream-ink);padding:10px 22px}
+#nav-toggle{display:none;margin-left:auto;background:none;border:1px solid var(--line-strong);border-radius:10px;color:var(--ink);width:44px;height:44px;font-size:20px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;padding-top:calc(var(--nav-h) + clamp(30px,6vw,80px));padding-bottom:clamp(60px,8vw,110px);background:radial-gradient(900px 560px at 50% 30%,rgba(70,224,255,.14),transparent 65%),linear-gradient(var(--bg2),var(--bg));overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(16px,3vw,48px)}
+.hero-greeting{font-size:19px;color:var(--ink2)}
+.hero-name{font-size:clamp(52px,6.4vw,92px);font-weight:800;line-height:.98;letter-spacing:-.035em}
+.hero-name span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--accent)}
+.hero-loc{margin-top:18px;color:var(--muted)}
+.hero-portrait{position:relative;width:min(360px,34vw)}
+.hero-portrait::before{content:"";position:absolute;inset:auto 6% -4% 6%;height:60px;background:radial-gradient(50% 100% at 50% 50%,var(--accent-glow),transparent);filter:blur(6px)}
+.hero-portrait img{position:relative;filter:drop-shadow(0 24px 50px rgba(0,0,0,.55))}
+.hero-dalbi{position:absolute;right:-34px;bottom:12%;width:74px;animation:float 4.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.hero-right{text-align:left}
+.hero-role-prefix{color:var(--muted)}
+.hero-role{font-family:var(--display);font-weight:700;font-size:clamp(21px,2.2vw,30px);color:var(--accent);min-height:1.4em;transition:opacity .45s,transform .45s}
+.hero-role.swap{opacity:0;transform:translateY(10px)}
+.hero-headline{font-size:clamp(30px,3.4vw,48px);font-weight:700;line-height:1.12;letter-spacing:-.025em;margin-top:14px}
+.hero-desc{color:var(--ink2);margin-top:16px;max-width:44ch}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.hero-social{display:flex;gap:12px;align-items:center;margin-top:26px}
+.icon-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;color:var(--ink2);transition:.3s}
+.icon-btn:hover{color:#03222e;background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.icon-btn svg{width:20px;height:20px}
+.scroll-hint{margin-top:clamp(44px,6vw,72px);text-align:center;color:var(--muted)}
+.scroll-hint::after{content:"";display:block;width:1px;height:44px;margin:12px auto 0;background:linear-gradient(var(--accent),transparent)}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);padding-block:20px;overflow:hidden;background:var(--bg)}
+.marquee-row{display:flex;gap:0;width:max-content;animation:scrollL 30s linear infinite}
+.marquee-row.rev{animation:scrollR 34s linear infinite;margin-top:14px}
+.marquee:hover .marquee-row{animation-play-state:paused}
+@keyframes scrollL{to{transform:translateX(-50%)}}
+@keyframes scrollR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:9px 20px;margin-right:14px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink2);white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.pill.acq{border-style:dashed;color:var(--muted)}
+.pill.acq i{background:transparent;border:1.5px solid var(--accent)}
+
+/* section heads */
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:clamp(44px,6vw,72px)}
+.sec-head .intro{max-width:46ch;color:var(--ink2)}
+.stats{display:flex}
+.stat{padding-inline:clamp(18px,3vw,40px);border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{font-family:var(--display);font-size:clamp(36px,4vw,56px);font-weight:800;display:block;line-height:1}
+.stat b i{color:var(--accent);font-style:normal}
+.stat span{color:var(--muted);font-size:14px}
+
+/* journey / education */
+.row-block{border-top:1px solid var(--line);padding-block:34px;display:grid;grid-template-columns:1fr auto;gap:12px 40px}
+.row-block h3{font-size:clamp(24px,2.6vw,36px);font-weight:700;letter-spacing:-.02em}
+.row-block .meta{color:var(--muted);text-align:right}
+.row-block ul{grid-column:1/-1;color:var(--ink2);padding-left:20px;display:grid;gap:6px;max-width:78ch}
+.acc{border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-head{width:100%;background:none;border:0;color:var(--ink);font-family:var(--sans);display:grid;grid-template-columns:180px 1fr auto;gap:24px;align-items:center;text-align:left;padding:26px 6px;cursor:pointer;font-size:19px;font-weight:600}
+.acc-head .when{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--muted);font-weight:400}
+.acc-head .plus{font-size:26px;color:var(--accent);transition:transform .4s var(--ease)}
+.acc-item.open .plus{transform:rotate(45deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
+.acc-item.open .acc-body{max-height:520px}
+.acc-panel{background:linear-gradient(135deg,var(--accent-deep),#083a52);color:#eaf9ff;padding:clamp(24px,4vw,44px);margin-bottom:26px}
+.acc-panel p{max-width:72ch;color:#d3f2ff}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 16px;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em}
+
+/* work (light) */
+.light{background:var(--cream);color:var(--cream-ink)}
+.light .eyebrow{color:#5c7186}.light .intro{color:#3d5269}
+.light .serif-it{color:var(--accent-deep)}
+.carousel{position:relative}
+.stage{position:relative;height:clamp(300px,44vw,500px);perspective:1400px}
+.card{position:absolute;top:50%;left:50%;width:min(760px,86vw);aspect-ratio:16/10;border-radius:20px;overflow:hidden;transform:translate(-50%,-50%);transition:transform .8s var(--ease),opacity .8s,filter .8s;cursor:pointer;border:1px solid rgba(10,22,38,.15)}
+.card .cover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px}
+.card .cover .glyph{font-family:var(--display);font-weight:800;font-size:clamp(44px,7vw,96px);letter-spacing:.02em;color:rgba(255,255,255,.92);text-transform:uppercase;line-height:1}
+.card .cover .sub{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-top:14px}
+.card .tag{position:absolute;top:18px;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;background:rgba(4,14,26,.55);color:#dff4ff;padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.card .tag.l{left:18px}.card .tag.r{right:18px}
+.cover-1{background:linear-gradient(140deg,#0b3b57,#46e0ff 130%)}
+.cover-2{background:linear-gradient(140deg,#101d33,#2f6fb4 130%)}
+.cover-3{background:linear-gradient(140deg,#062a3a,#19b39b 140%)}
+.cover-4{background:linear-gradient(140deg,#1b2a52,#7a5cff 140%)}
+.arrows{position:absolute;top:-86px;right:0;display:flex;gap:12px}
+.arrow{width:54px;height:54px;border-radius:50%;border:1px solid rgba(10,22,38,.3);background:transparent;font-size:20px;cursor:pointer;transition:.3s;color:var(--cream-ink)}
+.arrow:hover{background:var(--cream-ink);color:var(--cream)}
+.work-meta{max-width:820px;margin:38px auto 0;text-align:center}
+.work-meta h3{font-family:var(--display);font-size:clamp(28px,3.4vw,44px);font-weight:800;text-transform:uppercase;margin:10px 0}
+.work-meta p{color:#3d5269}
+.tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.tag-pill{border:1px solid rgba(10,22,38,.25);border-radius:999px;padding:7px 16px;font-family:var(--mono);font-size:12.5px}
+.btn--dark{background:var(--cream-ink);color:var(--cream);margin-top:26px}
+
+/* capabilities + arsenal */
+.cap-row{display:grid;grid-template-columns:70px 1fr auto;gap:28px;align-items:center;padding-block:34px;border-top:1px solid rgba(10,22,38,.14)}
+.cap-row:last-child{border-bottom:1px solid rgba(10,22,38,.14)}
+.cap-row .num{font-family:var(--mono);color:var(--accent-deep);letter-spacing:.15em}
+.cap-row h3{font-size:clamp(28px,4vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.cap-row .keys{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#5c7186;text-align:right;line-height:2}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:clamp(50px,7vw,84px)}
+.bento-card{border-radius:34px;padding:clamp(28px,4vw,46px);position:relative;overflow:hidden;min-height:280px}
+.bento-card .wm{position:absolute;right:-18px;bottom:-42px;font-family:var(--display);font-weight:800;font-size:170px;line-height:1;opacity:.13;pointer-events:none}
+.bento-card h3{font-size:27px;font-weight:700;margin:12px 0 22px;letter-spacing:-.02em}
+.bento-card .num{font-family:var(--mono);font-size:12px;letter-spacing:.2em}
+.b-accent{background:linear-gradient(150deg,var(--accent),#1599c4);color:#03222e}
+.b-dark{background:var(--bg2);color:var(--ink)}
+.b-dark .num{color:var(--accent)}
+.b-cream{background:#fff;color:var(--cream-ink);border:1px solid rgba(10,22,38,.1)}
+.b-cream .num{color:var(--accent-deep)}
+.skill-chips{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
+.skill-chip{border:1px solid currentColor;border-radius:999px;padding:8px 17px;font-family:var(--mono);font-size:13px;opacity:.92}
+.skill-chip.acq{border-style:dashed;opacity:.75}
+
+/* approach / languages */
+.step{display:grid;grid-template-columns:90px 1fr 1.4fr;gap:32px;padding-block:30px;border-top:1px solid rgba(10,22,38,.14);align-items:baseline}
+.step .num{font-family:var(--mono);color:var(--accent-deep);letter-spacing:.15em}
+.step h3{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.step p{color:#3d5269}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:60px}
+.lang{padding-inline:clamp(18px,3vw,40px);border-left:1px solid rgba(10,22,38,.14)}
+.lang:first-child{border-left:0;padding-left:0}
+.lang h3{font-size:30px;font-weight:700;margin:8px 0 4px}
+.lang p{color:#5c7186;font-size:15px}
+
+/* banner + footer */
+.banner{background:linear-gradient(135deg,var(--accent),#1599c4);color:#03222e;text-align:center}
+.banner h2{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(38px,6vw,76px);line-height:1.02}
+.banner .serif-it{color:#06384d}
+.banner p{max-width:56ch;margin:20px auto 0;color:#07455e;font-size:18px}
+.banner .hero-ctas{justify-content:center}
+.btn--ink{background:#04121f;color:var(--ink)}
+.btn--outline-ink{background:transparent;border-color:rgba(3,34,46,.5);color:#03222e}
+footer{background:#03080f;border-radius:36px 36px 0 0;padding:70px 0 34px;margin-top:-36px;position:relative}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:48px}
+.foot-grid h3{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;font-weight:500}
+.foot-grid ul{list-style:none;display:grid;gap:10px}
+.foot-grid a{color:var(--ink2)}.foot-grid a:hover{color:var(--accent)}
+.foot-bio{color:var(--ink2);max-width:42ch;margin:14px 0 22px}
+.foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:54px;padding-top:24px;color:var(--muted);font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:150;display:none;place-items:center;padding:20px;background:rgba(3,8,15,.7);backdrop-filter:blur(10px)}
+.modal.open{display:grid}
+.modal-card{background:var(--surface);border:1px solid var(--line-strong);border-radius:26px;max-width:560px;width:100%;padding:clamp(28px,5vw,46px);position:relative;animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.modal-card h2{font-size:38px;font-weight:800;letter-spacing:-.03em}
+.modal-card p{color:var(--ink2);margin:12px 0 24px}
+.modal-close{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-strong);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.field{margin-bottom:14px}
+.field label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field input,.field textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:13px 16px;font-family:var(--sans);font-size:15.5px}
+.field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .hero-right{text-align:center}.hero-desc{margin-inline:auto}.hero-ctas,.hero-social{justify-content:center}
+  .hero-portrait{width:min(320px,72vw);order:-1;margin-top:10px}
+  .nav-links{position:fixed;top:var(--nav-h);left:16px;right:16px;flex-direction:column;align-items:stretch;gap:4px;background:rgba(8,20,38,.97);border:1px solid var(--line-strong);border-radius:18px;padding:18px;display:none}
+  .nav-links.open{display:flex}.nav-links a{padding:12px 8px}
+  #nav-toggle{display:block}.avail{display:none}
+  .bento,.langs,.foot-grid{grid-template-columns:1fr}
+  .lang{border-left:0;padding-left:0;padding-block:18px;border-top:1px solid rgba(10,22,38,.14)}
+  .cap-row{grid-template-columns:44px 1fr}.cap-row .keys{grid-column:2;text-align:left}
+  .step{grid-template-columns:56px 1fr}.step p{grid-column:2}
+  .acc-head{grid-template-columns:1fr auto}.acc-head .when{display:none}
+  .arrows{top:auto;bottom:-70px;right:50%;transform:translateX(50%)}
+  .work-meta{margin-top:96px}
+  .row-block{grid-template-columns:1fr}.row-block .meta{text-align:left}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div><div id="cursor-dot"></div><div id="cursor-ring"></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="wordmark" href="#home">Oussama Bekkali<i>.</i></a>
+    <span class="avail">Open to opportunities</span>
+    <button id="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="#journey">Journey</a><a href="#work">Projects</a><a href="#build">Capabilities</a>
+      <a href="#approach">Approach</a><a href="#contact">Contact</a>
+      <button class="btn btn--cream" data-open-contact>Contact</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal in">
+        <p class="hero-greeting">Hi, I'm</p>
+        <h1 class="hero-name">Oussama <span>Bekkali</span></h1>
+        <p class="hero-loc mono">Tangier, Morocco · Full-Stack &amp; Mobile</p>
+      </div>
+      <div class="hero-portrait reveal in">
+        <img src="assets/character.webp" alt="Oussama Bekkali character illustration in a long coat" />
+        <img class="hero-dalbi" src="assets/dalbi.png" alt="Dalbi, the dokkaebi companion" />
+      </div>
+      <div class="hero-right reveal in">
+        <p class="hero-role-prefix mono">Focused as a</p>
+        <p class="hero-role" id="role-swap" aria-live="polite">Full-Stack Developer</p>
+        <h2 class="hero-headline">Building digital <span class="serif-it">experiences,</span> end to end.</h2>
+        <p class="hero-desc">Training in mobile development at Solicode, building reliable PHP/Laravel web platforms and levelling up React Native, Alpine.js and Preline UI along the way.</p>
+        <div class="hero-ctas">
+          <a class="btn btn--accent" href="#work">View work →</a>
+          <button class="btn btn--ghost" data-open-contact>Get in touch</button>
+        </div>
+        <div class="hero-social">
+          <a class="icon-btn" href="https://github.com/oussamaBekkali" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/in/oussama-bekkali-427254416" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg></a>
+          <a class="icon-btn" href="https://oussama-bekkali.vercel.app/" target="_blank" rel="noopener" aria-label="Live portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <p class="scroll-hint mono">Scroll to explore</p>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true"><div class="marquee-row" id="mq1"></div><div class="marquee-row rev" id="mq2"></div></div>
+
+<!-- 01 JOURNEY -->
+<section id="journey"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow"><b>01</b> — Journey</p><h2 class="display">The road<br/>so far</h2></div>
+    <div class="stats">
+      <div class="stat"><b>04<i>.</i></b><span>Portfolio projects</span></div>
+      <div class="stat"><b>10<i>+</i></b><span>Technologies in hand</span></div>
+      <div class="stat"><b>03<i>.</i></b><span>Currently acquiring</span></div>
+    </div>
+  </div>
+  <div class="row-block reveal">
+    <h3>Solicode — Mobile Development</h3>
+    <p class="meta mono">In training · Tangier</p>
+    <ul>
+      <li>Training in mobile development with a full-stack direction — web platforms today, mobile apps next.</li>
+      <li>Building real projects along the way: a borrowing platform, developer tools, and a companion app.</li>
+      <li>Working with AI agents and prompt engineering as part of the daily workflow.</li>
+    </ul>
+  </div>
+  <div class="row-block reveal">
+    <h3>Self-directed building</h3>
+    <p class="meta mono">Ongoing</p>
+    <ul>
+      <li>PHP, Laravel, WordPress and MySQL on the back end; HTML, CSS, JavaScript and Tailwind on the front.</li>
+      <li>Currently acquiring React Native, Alpine.js, Preline UI and advanced Laravel.</li>
+    </ul>
+  </div>
+
+  <div style="height:clamp(50px,7vw,84px)"></div>
+  <div class="sec-head reveal">
+    <div><p class="eyebrow"><b>02</b> — Education</p><h2 class="display">Where I<br/>learn</h2></div>
+    <p class="intro">Formal training plus a lot of building in public. Expand a chapter to see what's inside.</p>
+  </div>
+  <div class="acc reveal">
+    <div class="acc-item open">
+      <button class="acc-head"><span class="when">CURRENT</span><span>Solicode — Mobile Development</span><span class="plus">+</span></button>
+      <div class="acc-body"><div class="acc-panel">
+        <p>Intensive, project-based training in Tangier. The current chapter is mobile development, on top of a full-stack web foundation.</p>
+        <div class="chips"><span class="chip">Mobile development</span><span class="chip">Laravel</span><span class="chip">PHP / MySQL</span><span class="chip">JavaScript</span><span class="chip">Git &amp; GitHub</span><span class="chip">Project-based learning</span></div>
+      </div></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-head"><span class="when">ONGOING</span><span>Self-learning — modern front-end &amp; mobile</span><span class="plus">+</span></button>
+      <div class="acc-body"><div class="acc-panel">
+        <p>Deliberate practice outside the classroom, one technology at a time, always attached to a real project.</p>
+        <div class="chips"><span class="chip">React Native</span><span class="chip">Alpine.js</span><span class="chip">Preline UI</span><span class="chip">Advanced Laravel</span><span class="chip">AI agents</span></div>
+      </div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 03 WORK -->
+<section class="light" id="work"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow"><b>03</b> — Selected work</p><h2 class="display">Projects &amp;<br/><span class="serif-it">explorations</span></h2></div>
+    <p class="intro">Drag, swipe, use the arrows or your keyboard. Each project is a scenario in the log — built to learn something real.</p>
+  </div>
+  <div class="carousel reveal">
+    <div class="arrows"><button class="arrow" id="prev" aria-label="Previous project">←</button><button class="arrow" id="next" aria-label="Next project">→</button></div>
+    <div class="stage" id="stage"></div>
+    <div class="work-meta" id="work-meta"></div>
+  </div>
+</div></section>
+
+<!-- 04 BUILD + ARSENAL -->
+<section class="light" id="build" style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow"><b>04</b> — Capabilities</p><h2 class="display">What I<br/>build</h2></div>
+  </div>
+  <div class="reveal">
+    <div class="cap-row"><span class="num">/01</span><h3>Full-Stack Web</h3><p class="keys">PHP · Laravel<br/>WordPress · MySQL</p></div>
+    <div class="cap-row"><span class="num">/02</span><h3>Front-End Interfaces</h3><p class="keys">JavaScript · Tailwind<br/>Alpine.js · Preline UI</p></div>
+    <div class="cap-row"><span class="num">/03</span><h3>Mobile Development</h3><p class="keys">React Native<br/>In training · Solicode</p></div>
+    <div class="cap-row"><span class="num">/04</span><h3>AI-Assisted Workflows</h3><p class="keys">Prompt engineering<br/>AI agents · Automation</p></div>
+  </div>
+
+  <div class="sec-head reveal" style="margin-top:clamp(70px,9vw,110px);justify-content:center;text-align:center">
+    <div><p class="eyebrow">Core arsenal</p><h2 class="display">Tools of<br/>the trade</h2></div>
+  </div>
+  <div class="bento reveal">
+    <div class="bento-card b-accent"><span class="num">/01</span><h3>Front-End</h3>
+      <div class="skill-chips"><span class="skill-chip">HTML5</span><span class="skill-chip">CSS3</span><span class="skill-chip">JavaScript</span><span class="skill-chip">Tailwind CSS</span><span class="skill-chip acq">Alpine.js — acquiring</span><span class="skill-chip acq">Preline UI — acquiring</span></div><span class="wm">&lt;/&gt;</span></div>
+    <div class="bento-card b-dark"><span class="num">/02</span><h3>Back-End</h3>
+      <div class="skill-chips"><span class="skill-chip">PHP</span><span class="skill-chip">Laravel</span><span class="skill-chip">WordPress</span><span class="skill-chip">MySQL</span><span class="skill-chip acq">Advanced Laravel — acquiring</span></div><span class="wm">{ }</span></div>
+    <div class="bento-card b-dark"><span class="num">/03</span><h3>Mobile</h3>
+      <div class="skill-chips"><span class="skill-chip acq">React Native — acquiring</span><span class="skill-chip">Mobile development training</span></div><span class="wm">▣</span></div>
+    <div class="bento-card b-cream"><span class="num">/04</span><h3>Tools &amp; AI</h3>
+      <div class="skill-chips"><span class="skill-chip">Git &amp; GitHub</span><span class="skill-chip">VS Code</span><span class="skill-chip">AI Prompt Engineering</span><span class="skill-chip">AI Agents</span></div><span class="wm">✦</span></div>
+  </div>
+</div></section>
+
+<!-- 05 APPROACH -->
+<section class="light" id="approach" style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow"><b>05</b> — Approach</p><h2 class="display">How I<br/>work</h2></div>
+    <p class="intro">Simple process, honest scope. No invented metrics — just shipped work and steady levelling up.</p>
+  </div>
+  <div class="reveal">
+    <div class="step"><span class="num">/01</span><h3>Understand first</h3><p>What is this for, who uses it, what does done look like? Small answers before big code.</p></div>
+    <div class="step"><span class="num">/02</span><h3>Prototype fast</h3><p>A working sketch beats a perfect plan. See it, click it, then decide.</p></div>
+    <div class="step"><span class="num">/03</span><h3>Build clean</h3><p>Readable structure, honest naming, data separated from presentation.</p></div>
+    <div class="step"><span class="num">/04</span><h3>Verify live</h3><p>Deploy, open the real URL, check the real behaviour — not just the local one.</p></div>
+    <div class="step"><span class="num">/05</span><h3>Keep levelling</h3><p>Every project teaches one new thing. React Native, Alpine.js and Preline UI are the current quests.</p></div>
+  </div>
+  <div class="langs reveal">
+    <div class="lang"><p class="eyebrow">L.01</p><h3>Darija</h3><p>Moroccan Arabic — home language.</p></div>
+    <div class="lang"><p class="eyebrow">L.02</p><h3>French</h3><p>Working language for study and projects.</p></div>
+    <div class="lang"><p class="eyebrow">L.03</p><h3>English</h3><p>Code, docs and the wider dev world.</p></div>
+  </div>
+</div></section>
+
+<!-- BANNER -->
+<section class="banner" id="contact"><div class="wrap reveal">
+  <p class="mono" style="color:#07455e">06 — Next chapter</p>
+  <h2>Open to<br/><span class="serif-it">opportunities</span></h2>
+  <p>Internships, junior roles, freelance missions or a project worth building — if it's web or mobile, I'm interested.</p>
+  <div class="hero-ctas">
+    <button class="btn btn--ink" data-open-contact>Get in touch</button>
+    <a class="btn btn--outline-ink" href="https://github.com/oussamaBekkali" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="wordmark" href="#home">Oussama Bekkali<i>.</i></a>
+      <p class="foot-bio">Full-stack developer in training at Solicode, Tangier. Building web platforms today, mobile apps next — with Dalbi supervising.</p>
+      <img src="assets/dalbi.png" alt="" width="54" />
+    </div>
+    <div><h3>Pages</h3><ul>
+      <li><a href="#journey">Journey</a></li><li><a href="#work">Projects</a></li>
+      <li><a href="#build">Capabilities</a></li><li><a href="#approach">Approach</a></li>
+    </ul></div>
+    <div><h3>Follow on</h3><ul>
+      <li><a href="https://github.com/oussamaBekkali" target="_blank" rel="noopener">GitHub ↗</a></li>
+      <li><a href="https://www.linkedin.com/in/oussama-bekkali-427254416" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      <li><a href="https://oussama-bekkali.vercel.app/" target="_blank" rel="noopener">Live portfolio ↗</a></li>
+    </ul></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Oussama Bekkali</span><span>Tangier, Morocco</span><a href="#home">Back to top ↑</a></div>
+</div></footer>
+
+<!-- CONTACT MODAL -->
+<div class="modal" id="contact-modal" role="dialog" aria-modal="true" aria-label="Contact">
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Close">✕</button>
+    <h2>Let's <span class="serif-it">talk.</span></h2>
+    <p>Tell me about the role or the project. This opens your mail app with everything pre-filled.</p>
+    <form id="contact-form">
+      <div class="field"><label for="cf-name">Your name</label><input id="cf-name" required autocomplete="name" /></div>
+      <div class="field"><label for="cf-subject">Subject</label><input id="cf-subject" required placeholder="Internship / project / hello" /></div>
+      <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" rows="4" required></textarea></div>
+      <button class="btn btn--accent" type="submit" style="width:100%;justify-content:center">Send via email →</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* marquee */
+const row1=["HTML5","CSS3","JavaScript","Tailwind CSS","PHP","Laravel","WordPress","MySQL"];
+const row2=[["React Native",1],["Alpine.js",1],["Preline UI",1],["Git & GitHub",0],["VS Code",0],["AI Agents",0],["Prompt Engineering",0]];
+const pill=(t,acq)=>`<span class="pill${acq?" acq":""}"><i></i>${t}${acq?" · acquiring":""}</span>`;
+$("#mq1").innerHTML=[...row1,...row1].map(t=>pill(t)).join("");
+$("#mq2").innerHTML=[...row2,...row2].map(([t,a])=>pill(t,a)).join("");
+
+/* rotating role */
+const roles=["Full-Stack Developer","Mobile Developer in Training","Laravel Builder","AI-Assisted Creator"];
+let ri=0;const roleEl=$("#role-swap");
+setInterval(()=>{roleEl.classList.add("swap");setTimeout(()=>{ri=(ri+1)%roles.length;roleEl.textContent=roles[ri];roleEl.classList.remove("swap")},450)},3200);
+
+/* header, progress, scrollspy */
+const header=$("#header"),bar=$("#progress");
+const spy=[...$$(".nav-links a[href^='#']")].map(a=>({a,el:$(a.getAttribute("href"))})).filter(x=>x.el);
+addEventListener("scroll",()=>{
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  header.classList.toggle("scrolled",y>40);
+  bar.style.width=(h?y/h*100:0)+"%";
+  let cur=null;for(const s of spy)if(s.el.getBoundingClientRect().top<=innerHeight*.4)cur=s.a;
+  spy.forEach(s=>s.a.classList.toggle("active",s.a===cur));
+},{passive:true});
+
+/* mobile menu */
+const toggle=$("#nav-toggle"),links=$("#nav-links");
+toggle.addEventListener("click",()=>{const o=links.classList.toggle("open");toggle.setAttribute("aria-expanded",o)});
+links.addEventListener("click",e=>{if(e.target.closest("a"))links.classList.remove("open")});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+$$(".reveal").forEach(el=>io.observe(el));
+
+/* accordion */
+$$(".acc-head").forEach(h=>h.addEventListener("click",()=>{
+  const item=h.parentElement,was=item.classList.contains("open");
+  $$(".acc-item").forEach(i=>i.classList.remove("open"));
+  if(!was)item.classList.add("open");
+}));
+
+/* projects coverflow */
+const PROJECTS=[
+ {title:"BorrowLoop",cat:"Web platform",year:"2026",cover:"cover-1",glyph:"Borrow Loop",
+  desc:"A borrowing platform scenario — lending and returning items between people, built as a full-stack web project.",
+  tags:["PHP","Laravel","MySQL"]},
+ {title:"MyGit",cat:"Developer tool · learning",year:"2026",cover:"cover-2",glyph:"My Git",
+  desc:"A learning project exploring how Git-style workflows feel from the inside, built to understand the tools I use every day.",
+  tags:["JavaScript","Git","Learning"]},
+ {title:"Task Tracker",cat:"Prototype",year:"2026",cover:"cover-3",glyph:"Task Tracker",
+  desc:"A task-tracking prototype — capture, organise and complete work, with a clean interface as the main quest.",
+  tags:["JavaScript","UI","Prototype"]},
+ {title:"Dalbi Companion",cat:"Companion app",year:"2026",cover:"cover-4",glyph:"Dalbi",
+  desc:"A companion experience built around Dalbi, the dokkaebi host of my portfolio — character, animation and interaction.",
+  tags:["Character","Animation","Interaction"]},
+];
+const stage=$("#stage"),meta=$("#work-meta");let active=0;
+stage.innerHTML=PROJECTS.map((p,i)=>`
+ <article class="card" data-i="${i}" aria-label="${p.title}">
+   <div class="cover ${p.cover}"><div><div class="glyph">${p.glyph}</div><div class="sub">${p.cat}</div></div></div>
+   <span class="tag l">${String(i+1).padStart(2,"0")} / ${String(PROJECTS.length).padStart(2,"0")}</span>
+   <span class="tag r">${p.year}</span>
+ </article>`).join("");
+const cards=$$(".card");
+function render(){
+  cards.forEach((c,i)=>{
+    let d=i-active; if(d>PROJECTS.length/2)d-=PROJECTS.length; if(d<-PROJECTS.length/2)d+=PROJECTS.length;
+    const ad=Math.abs(d);
+    c.style.transform=`translate(-50%,-50%) translateX(${d*46}%) translateZ(${-ad*260}px) rotateY(${-d*26}deg) scale(${1-ad*.09})`;
+    c.style.opacity=ad>1?0:1-ad*.28; c.style.filter=`saturate(${1-ad*.45}) brightness(${1-ad*.22})`;
+    c.style.zIndex=10-ad; c.style.pointerEvents=ad>1?"none":"auto";
+  });
+  const p=PROJECTS[active];
+  meta.innerHTML=`<p class="mono" style="color:#5c7186">${String(active+1).padStart(2,"0")} / ${String(PROJECTS.length).padStart(2,"0")} · ${p.cat} · ${p.year}</p>
+    <h3>${p.title}</h3><p>${p.desc}</p>
+    <div class="tags">${p.tags.map(t=>`<span class="tag-pill">${t}</span>`).join("")}</div>
+    <a class="btn btn--dark" href="https://github.com/oussamaBekkali" target="_blank" rel="noopener">Open GitHub ↗</a>`;
+}
+const go=d=>{active=(active+d+PROJECTS.length)%PROJECTS.length;render()};
+$("#next").addEventListener("click",()=>go(1));
+$("#prev").addEventListener("click",()=>go(-1));
+cards.forEach(c=>c.addEventListener("click",()=>{const i=+c.dataset.i;if(i!==active){active=i;render()}}));
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+let startX=null;
+stage.addEventListener("pointerdown",e=>startX=e.clientX);
+stage.addEventListener("pointerup",e=>{if(startX===null)return;const dx=e.clientX-startX;if(Math.abs(dx)>50)go(dx<0?1:-1);startX=null});
+render();
+
+/* contact modal */
+const modal=$("#contact-modal");
+$$("[data-open-contact]").forEach(b=>b.addEventListener("click",()=>{modal.classList.add("open");links.classList.remove("open")}));
+modal.addEventListener("click",e=>{if(e.target===modal||e.target.closest("[data-close]"))modal.classList.remove("open")});
+addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("open")});
+$("#contact-form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("#cf-name").value,subj=$("#cf-subject").value,msg=$("#cf-msg").value;
+  location.href=`mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg+"\n\n— "+name)}`;
+});
+
+/* custom cursor */
+const dot=$("#cursor-dot"),ring=$("#cursor-ring");let mx=0,my=0,rx=0,ry=0;
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`});
+(function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;requestAnimationFrame(loop)})();
+document.addEventListener("pointerover",e=>ring.classList.toggle("big",!!e.target.closest("a,button,.card")));
+</script>
+</body>
+</html>
